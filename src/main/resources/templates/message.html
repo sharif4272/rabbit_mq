@@ -27,9 +27,7 @@
 
     // Listen SSE for real-time updates
     const eventSource = new EventSource('http://localhost:9092/stream');
-    console.log("calling")
     eventSource.onmessage = function (event) {
-        console.log('calling in dep')
         const li = document.createElement('li');
         li.textContent = event.data;
         document.getElementById('messages').appendChild(li);
